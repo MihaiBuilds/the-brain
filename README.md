@@ -1,6 +1,6 @@
 # The Brain
 
-> **Retired on RETIREMENT-DATE.** The Brain is no longer maintained. It gets no further releases, and its dependencies and security issues will not be updated. It is moving into [Memory Vault](https://github.com/MihaiBuilds/memory-vault).
+> **Retired on RETIREMENT-DATE.** The Brain is no longer maintained. It gets no further releases, and its dependencies and security issues will not be updated. Its scheduler is moving into [Memory Vault](https://github.com/MihaiBuilds/memory-vault).
 
 [![Tests](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml/badge.svg)](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml)
 
@@ -17,6 +17,7 @@ The Brain is the runtime underneath. You define a workflow as a Python file with
 **Retired.** v1.0, first released 2026-06-15, is the final release line; there will be no further releases.
 
 Release notes: [GitHub Releases](https://github.com/MihaiBuilds/the-brain/releases). Build-in-public story: the [mihaibuilds.com blog series](https://mihaibuilds.com/blog).
+
 ---
 
 ## Quick Start (Docker)
@@ -760,7 +761,7 @@ v1.0 is the first stable release. The runtime, scheduler, watcher, and API all r
 
 ### Can multiple users share workflows in v1.0?
 
-No. v1.0 is single-tenant: one Postgres database per deployment, one shared scheduler, one shared watcher, one shared API token. Team features (per-user workflows, per-user run history, RBAC, per-user webhook secrets).
+No. v1.0 is single-tenant: one Postgres database per deployment, one shared scheduler, one shared watcher, one shared API token. Team features (per-user workflows, per-user run history, RBAC, per-user webhook secrets) were never built.
 
 ## License
 
