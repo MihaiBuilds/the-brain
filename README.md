@@ -1,5 +1,7 @@
 # The Brain
 
+> **Retired on 2026-12-20.** The Brain is no longer maintained. It gets no further releases, and its dependencies and security issues will not be updated. Do not deploy it. Its scheduler is moving into [Memory Vault](https://github.com/MihaiBuilds/memory-vault).
+
 [![Tests](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml/badge.svg)](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml)
 
 **The workflow runtime for the [MihaiBuilds](https://mihaibuilds.com) ecosystem.** Self-hosted Postgres-backed scheduler, four trigger types (manual, cron, webhook, file), and four step types (shell, LLM, Memory Vault REST, MCP).
@@ -12,11 +14,9 @@ The Brain is the runtime underneath. You define a workflow as a Python file with
 
 ## Status
 
-**v1.0 — released 2026-06-15.** First stable release of The Brain. Stable workflow runner, CLI, HTTP API with bearer auth, scheduler + watcher daemons with cron/webhook/file triggers, MCP tool integration, structured logging, and a redacting diagnostic bundler.
+**Retired.** v1.0, first released 2026-06-15, is the final release line; there will be no further releases.
 
 Release notes: [GitHub Releases](https://github.com/MihaiBuilds/the-brain/releases). Build-in-public story: the [mihaibuilds.com blog series](https://mihaibuilds.com/blog).
-
-Semver from here forward — the public surface (CLI commands, workflow file format, step types, trigger contracts, DB schema) is stable. Breaking changes only on a major version bump.
 
 ---
 
@@ -612,12 +612,12 @@ It does NOT substitute:
 
 ### The derive-your-own-image pattern
 
-The stock `mihaibuilds/the-brain` image bundles ZERO MCP servers. The Brain is a workflow orchestrator; MCP servers are independent products. Coupling them would force users into installing things they don't need — anyone who only wants shell + LLM + webhook workflows should pay zero MCP cost.
+The stock `ghcr.io/mihaibuilds/the-brain:1.0.1` image bundles ZERO MCP servers. The Brain is a workflow orchestrator; MCP servers are independent products. Coupling them would force users into installing things they don't need — anyone who only wants shell + LLM + webhook workflows should pay zero MCP cost.
 
 If your workflow's `server_command` calls an MCP server, install that server in a derived image:
 
 ```dockerfile
-FROM mihaibuilds/the-brain:latest
+FROM ghcr.io/mihaibuilds/the-brain:1.0.1
 
 # Install whatever MCP server(s) your workflows call.
 # Each server's install instructions live in its own repo —
@@ -700,7 +700,7 @@ Structured JSON logging is on by default in the Docker containers (`LOG_FORMAT=j
 
 ### What v1.0 doesn't ship
 
-Out of scope for v1.0 by design — these are not on the roadmap, and may come in a later release if there's real demand signal:
+Not in v1.0 by design:
 
 - Multi-user / team workflows
 - Visual workflow builder
@@ -720,12 +720,6 @@ What v1.0 doesn't do well, named openly so you find out before deploying:
 - **No nested-field substitution.** `{previous.X.foo}` and `{trigger.body.foo}` are not path walks — the value is a flat string. If you need to pluck a field, do it in an upstream step that emits the field directly.
 - **No `tools/list` MCP discovery.** Workflow authors are expected to know the tool name and args shape in advance, the same way they know what shell commands they're calling.
 - **No per-run MCP server pooling.** Per-step spawn is the lifecycle. Two `McpToolStep` calls to the same server in one run produce two distinct subprocess PIDs and pay the cold-start cost twice.
-
-## PRO tier (planned)
-
-Team features, advanced workflow shapes (parallel branches, conditional fan-out), a managed/hosted tier. The free / open-source core stays free forever — open-core, not bait-and-switch.
-
-A PRO tier ships only if there's real demand signal after v1.0.
 
 ## FAQ
 
@@ -761,13 +755,13 @@ This is by design. The Brain ships an inspectable runtime, not a black box.
 
 ### Is this production-ready?
 
-v1.0 is the first stable release. The runtime, scheduler, watcher, and API all run with a hermetic test suite (300+ tests against real Postgres, no mocks at integration boundaries) and a real end-to-end ecosystem-integration test against Memory Vault. The semver promise on the public surface holds from v1.0 forward.
+v1.0 is the first stable release. The runtime, scheduler, watcher, and API all run with a hermetic test suite (300+ tests against real Postgres, no mocks at integration boundaries) and a real end-to-end ecosystem-integration test against Memory Vault.
 
 "Production-ready" is a marketing claim a single maintainer can't make for someone else's environment. What's true: v1.0 is what The Brain shipped with, the failure modes are documented, the limitations are honest, and the same discipline that built each subsystem ships in the v1.0 cut.
 
 ### Can multiple users share workflows in v1.0?
 
-No. v1.0 is single-tenant: one Postgres database per deployment, one shared scheduler, one shared watcher, one shared API token. Team features (per-user workflows, per-user run history, RBAC, per-user webhook secrets) are a candidate for a future PRO tier.
+No. v1.0 is single-tenant: one Postgres database per deployment, one shared scheduler, one shared watcher, one shared API token. Team features (per-user workflows, per-user run history, RBAC, per-user webhook secrets) were never built.
 
 ## License
 
@@ -779,5 +773,3 @@ MIT — see [LICENSE](LICENSE).
 - Blog: [mihaibuilds.com/blog](https://mihaibuilds.com/blog)
 - GitHub: [@MihaiBuilds](https://github.com/MihaiBuilds)
 - X: [@mihaibuilds](https://x.com/mihaibuilds)
-
-> Watch the repo to follow along.

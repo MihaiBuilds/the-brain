@@ -10,7 +10,7 @@ available inside the container that runs this workflow. The stock
 The Brain to a specific ecosystem product and violate the
 stands-alone rule. Instead, you derive your own image:
 
-    FROM mihaibuilds/the-brain:latest
+    FROM ghcr.io/mihaibuilds/the-brain:1.0.1
     # install whatever MCP server(s) your workflows call —
     # see each server's repo for install instructions.
 

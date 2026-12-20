@@ -1,5 +1,7 @@
 # The Brain — Architecture Overview
 
+> **The Brain is retired.** See the notice at the top of the [README](README.md).
+
 This document describes the technical architecture of The Brain as it ships in **v1.0**. It covers the core components, the process model, how workflows execute, and the design decisions behind the trade-offs.
 
 For user-facing setup and feature docs, see the [README](README.md). For contribution flow, see [CONTRIBUTING.md](CONTRIBUTING.md). For the threat model and security posture, see [SECURITY.md](SECURITY.md).
@@ -274,7 +276,7 @@ A crashing shell command or MCP server shouldn't take the runner down. Per-step 
 LM Studio's native API supports `reasoning="off"`, which is the only reliable way to suppress chain-of-thought from thinking-capable models. The OpenAI-compatible fallback (`/v1/chat/completions`) works too, but LM Studio gets the production-quality path in v1.0.
 
 **Why MIT-licensed core?**
-Your automation should belong to you, not a cloud platform. A genuinely-useful free tier (not crippleware) is what builds the community and trust. The PRO tier is operational/scale features that teams pay for — multi-user, hosted scheduler, secrets vault — not capabilities withheld from individual users.
+Your automation should belong to you, not a cloud platform. A genuinely-useful free tier (not crippleware) is what builds the community and trust.
 
 ---
 

@@ -73,7 +73,7 @@ def test_readme_documents_derive_your_own_image_pattern():
     # Both the lock and the pattern must be public.
     text = _readme_text()
     assert "derive-your-own-image" in text or "derive your own image" in text
-    assert "FROM mihaibuilds/the-brain" in text
+    assert "FROM ghcr.io/mihaibuilds/the-brain:1.0.1" in text
     assert "bundles ZERO MCP servers" in text
 
 
