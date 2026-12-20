@@ -1,55 +1,23 @@
 # Security Policy
 
-The Brain is a self-hosted workflow orchestrator. Vulnerabilities reported responsibly will be acknowledged, fixed, and credited.
+The Brain was a self-hosted workflow orchestrator. It is retired: vulnerabilities are no longer fixed.
 
 ## Reporting a Vulnerability
 
-**Please do not open a public GitHub issue for security reports.** Public disclosure before a fix is available puts every Brain user at risk.
-
-Instead, email **support@mihaibuilds.com** with the subject line:
-
-```
-Security: <one-line summary>
-```
-
-Include:
-
-- A description of the vulnerability and its impact
-- Steps to reproduce (or a proof-of-concept)
-- Affected version(s) — output of `brain --version` or the Docker image tag
-- Your contact info if you'd like credit when the fix lands
-
-Encrypted reports are welcome — request a PGP key in your first email if you want one.
-
-## Response
-
-- **Acknowledgement:** within 7 days
-- **Initial assessment:** within 14 days (severity, affected versions, fix plan)
-- **Fix + disclosure:** coordinated. Patch lands first; a public advisory with credit follows after users have had a reasonable window to update.
-
-If a report goes 14 days without an acknowledgement, escalate by opening a public issue with the words "security follow-up — no response on private channel" — but do **not** include vulnerability details in that public issue.
+The Brain is retired; reports are not accepted.
 
 ## Supported Versions
 
-The Brain is a single-maintainer project. Only the **latest minor release** in the current major series receives security fixes. Older minors will not be backported.
+The Brain is retired. No version receives security fixes. Do not deploy it.
 
 | Version | Supported       |
 | ------- | --------------- |
-| 1.x     | ✅ Latest minor  |
+| 1.x     | ❌ Retired RETIREMENT-DATE |
 | < 1.0   | ❌ Pre-release   |
-
-When v2.0 ships, v1.x will receive security fixes for at least 90 days after the v2.0 release.
 
 ## Disclosure Policy
 
-The Brain follows **coordinated disclosure**:
-
-1. Fix is developed and tested privately.
-2. Patch is released as a tagged version (e.g. `v1.0.1`).
-3. A GitHub Security Advisory is published, crediting the reporter (unless anonymity was requested).
-4. Users are encouraged to update via `docker compose pull && docker compose up -d`.
-
-Reporters are credited by name and link unless they ask not to be. Bounties are not offered (single-maintainer project, no budget) — the credit and the fix are the reward.
+None. The Brain is retired: no patches, tags or advisories will be published.
 
 ## Out of Scope
 
@@ -87,12 +55,12 @@ Workflow definitions are code the operator wrote. Run history (step output, erro
 
 | Threat | Why deferred |
 |---|---|
-| Multi-tenant isolation | The Brain v1.0 is single-user. PRO introduces multi-user with workspace isolation |
-| Path confinement on HTTP `/run` workflow_path | The `/run` endpoint accepts any host filesystem path that the bearer-token holder supplies. By design at v1.0: the token-holder is the operator, who already has arbitrary code execution via the legitimate workflow flow. Flagged by CodeQL as path-traversal; dismissed with this justification. Hardening planned when the threat model changes (multi-tenant, scoped tokens, or public hosting) |
+| Multi-tenant isolation | The Brain v1.0 is single-user. |
+| Path confinement on HTTP `/run` workflow_path | The `/run` endpoint accepts any host filesystem path that the bearer-token holder supplies. By design at v1.0: the token-holder is the operator, who already has arbitrary code execution via the legitimate workflow flow. Flagged by CodeQL as path-traversal; dismissed with this justification. No hardening is planned: The Brain is retired. |
 | Workflow sandboxing | Workflows are trusted Python by design — sandboxing arbitrary Python is an unsolved problem and not the goal of v1.0 |
 | Encryption at rest | Operator's responsibility — use full-disk encryption on the host, or a managed Postgres with TDE |
 | External penetration audit | Single-maintainer pre-revenue product; revisit post-launch when there's budget |
-| Per-user API tokens | The single `THE_BRAIN_API_TOKEN` env var is the v1.0 model. Multi-token rotation lands in PRO |
+| Per-user API tokens | The single `THE_BRAIN_API_TOKEN` env var is the v1.0 model. |
 | Compromised host machine | Out of scope by design — the host's OS/admin is the trust boundary |
 | Docker socket access from the container | The Brain container does **not** mount `/var/run/docker.sock`. The Docker step is intentionally absent from v1.0 |
 
@@ -129,7 +97,7 @@ A malicious caller can POST `{"message": "x; rm -rf $HOME"}` and execute arbitra
 
 ## Static Analysis & Dependency Health
 
-Public-tier security tooling enabled in CI:
+Until RETIREMENT-DATE, this security tooling ran in CI. It no longer runs:
 
 - **Bandit** (Python) — runs locally before each release; `# nosec` annotations are in-source with justifications.
 - **CodeQL** ([.github/workflows/codeql.yml](.github/workflows/codeql.yml)) — security-extended query pack, scans Python on push, PR, and weekly cron.
@@ -141,7 +109,7 @@ CodeQL findings are read against The Brain's threat model, not against generic w
 
 When a finding is dismissed, the dismissal reason on the GitHub alert names the specific justification. Five findings were dismissed at v1.0 launch (2026-06-16):
 
-- **1 × High** `py/path-injection` at `src/workflow/loader.py:31` — bearer-token-protected operator-owned `/run` endpoint; token-holder already has arbitrary-code execution via the legitimate workflow flow. Hardening tracked for a future release.
+- **1 × High** `py/path-injection` at `src/workflow/loader.py:31` — bearer-token-protected operator-owned `/run` endpoint; token-holder already has arbitrary-code execution via the legitimate workflow flow.
 - **4 × Medium** `py/log-injection` at `src/api/app.py:187, 196, 235, 254` — all four sites use `%r` (Python's `repr()` format), which escapes CR/LF before the value reaches the log. CodeQL's rule does not model `%r` as a sanitizer; the alerts are scanner false-positives.
 
-If the threat model changes (multi-tenant deploy, scoped tokens, public hosting), these dismissals will be re-evaluated and the High will be fixed first.
+No further fixes are planned: The Brain is retired.
