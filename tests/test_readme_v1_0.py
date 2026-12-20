@@ -76,12 +76,12 @@ def test_readme_has_limitations_section():
     assert "LM Studio" in text
 
 
-def test_readme_has_pro_tier_section():
-    """``## PRO tier (planned)`` section — MV-parity open-core framing."""
+def test_readme_has_no_pro_tier_section():
+    """The retired README promises no ``## PRO tier (planned)`` section."""
     text = _readme_text()
-    assert "## PRO tier (planned)" in text
-    # Open-core promise is the load-bearing claim of this section.
-    assert "open-core" in text.lower()
+    assert "## PRO tier (planned)" not in text
+    # The open-core promise belonged to the deleted section.
+    assert "open-core" not in text.lower()
 
 
 def test_readme_has_faq_section():
@@ -245,7 +245,6 @@ def test_readme_section_order_matches_mv_parity():
         "## Workflow lifecycle hooks",
         "## Troubleshooting",
         "## Limitations",
-        "## PRO tier (planned)",
         "## FAQ",
         "## License",
         "## Follow the Build",
