@@ -1,6 +1,6 @@
 # Contributing to The Brain
 
-Thanks for your interest in The Brain. This is a single-maintainer open-source project, so contributions are welcome but reviewed when time allows. Please read this guide before opening an issue or PR — it saves both of us time.
+The Brain is retired and no longer accepts issues or pull requests. The rest of this file is kept as history.
 
 By participating in this project you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -158,7 +158,6 @@ PRs that don't pass CI will not be reviewed until they do. PRs that grow the dep
 
 **Likely deferred or declined:**
 
-- Features that belong in the PRO tier (multi-user, hosted scheduler, conflict resolution, etc.) — these have a planned home
 - New step types that add ongoing maintenance burden without a clear use case
 - New trigger types that require always-on external services
 - Large refactors of working code without a concrete payoff
@@ -168,6 +167,6 @@ If you're unsure whether something fits, open an issue and ask before writing th
 
 ---
 
-Thanks for reading this far. If you ship something to The Brain, you'll be credited in the release notes.
+Thanks for reading this far.
 
 — Mihai
