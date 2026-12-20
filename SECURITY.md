@@ -12,7 +12,7 @@ The Brain is retired. No version receives security fixes. Do not deploy it.
 
 | Version | Supported       |
 | ------- | --------------- |
-| 1.x     | ❌ Retired RETIREMENT-DATE |
+| 1.x     | ❌ Retired 2026-12-20 |
 | < 1.0   | ❌ Pre-release   |
 
 ## Disclosure Policy
@@ -97,7 +97,7 @@ A malicious caller can POST `{"message": "x; rm -rf $HOME"}` and execute arbitra
 
 ## Static Analysis & Dependency Health
 
-Until RETIREMENT-DATE, this security tooling ran in CI. It no longer runs:
+Until 2026-12-20, this security tooling ran in CI. It no longer runs:
 
 - **Bandit** (Python) — ran locally before each release; `# nosec` annotations are in-source with justifications.
 - **CodeQL** ([.github/workflows/codeql.yml](.github/workflows/codeql.yml)) — security-extended query pack, scans Python on push, PR, and weekly cron.
