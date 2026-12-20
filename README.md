@@ -1,6 +1,6 @@
 # The Brain
 
-> **Retired on RETIREMENT-DATE.** The Brain is no longer maintained. It gets no further releases, and its dependencies and security issues will not be updated. Its scheduler is moving into [Memory Vault](https://github.com/MihaiBuilds/memory-vault).
+> **Retired on RETIREMENT-DATE.** The Brain is no longer maintained. It gets no further releases, and its dependencies and security issues will not be updated. Do not deploy it. Its scheduler is moving into [Memory Vault](https://github.com/MihaiBuilds/memory-vault).
 
 [![Tests](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml/badge.svg)](https://github.com/MihaiBuilds/the-brain/actions/workflows/test.yml)
 

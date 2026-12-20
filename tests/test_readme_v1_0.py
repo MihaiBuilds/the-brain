@@ -1,7 +1,7 @@
 """Tests locking the v1.0 README structure.
 
 The README's v1.0 shape mirrors Memory Vault's released README for ecosystem
-consistency: same Status / Limitations / FAQ / PRO-tier section pattern, with
+consistency: same Status / Limitations / FAQ section pattern (no PRO-tier section), with
 Brain-specific content swapped in. These tests lock the new sections by
 heading so a future refactor can't quietly drop one.
 
